@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         scoreRec.innerHTML =
           'Strong posture. Review <a href="https://secure-digitalbanking.com/resources/fido2-for-banks" target="_blank" rel="noopener">FIDO2 hardware & passkey benchmarks</a> for continuous assurance.';
       } else if (pct >= 50) {
-        scoreBar.style.background = 'linear-gradient(90deg, #0ea5e9, #14b8a6)';
+        scoreBar.style.background = 'linear-gradient(90deg, #2d9a8e, #3bb8aa)';
         scoreRec.innerHTML =
           'Moderate posture. Consider replacing legacy SMS OTP with <a href="https://secure-digitalbanking.com/authentication" target="_blank" rel="noopener">phishing-resistant MFA & transaction signing</a>.';
       } else {
