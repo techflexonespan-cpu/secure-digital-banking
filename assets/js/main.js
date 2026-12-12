@@ -1,5 +1,5 @@
 /**
- * FinSec India — Interactive UI & Readiness Assessment
+ * TechFlex — Interactive UI & Readiness Assessment
  */
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile navigation toggle

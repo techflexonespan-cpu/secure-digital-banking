@@ -1,4 +1,4 @@
-# FinSec India — Digital Banking Security & Compliance Knowledge Hub
+# TechFlex — Digital Banking Security & Compliance Knowledge Hub
 
 An independent technical reference portal covering phishing-resistant MFA, FIDO2 passkeys, mobile application shielding (RASP), and RBI Digital Payment Security Controls for Indian banks and financial institutions.
 
