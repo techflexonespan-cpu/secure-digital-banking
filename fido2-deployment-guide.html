@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploying FIDO2 &amp; WebAuthn in Digital Banking | FinSec India</title>
+  <meta name="description" content="Technical blueprint for implementing FIDO2 passkeys and hardware security keys in Indian retail and corporate banking portals." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://techflexonespan-cpu.github.io/secure-digital-banking/fido2-deployment-guide.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">FS</span><span>FinSec India<span class="brand-sub">Banking Security Reference</span></span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./mfa-architecture.html">MFA Architecture</a></li>
+          <li><a href="./mobile-app-defense.html">Mobile RASP</a></li>
+          <li><a href="./rbi-compliance-checklist.html">RBI Checklist</a></li>
+          <li><a href="./fido2-deployment-guide.html" class="active">FIDO2 Guide</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Request Banking Demo</a>
+        <button class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="./index.html">Home</a> <span>/</span> <span>FIDO2 Guide</span>
+        </div>
+        <h1>Deploying FIDO2 &amp; WebAuthn in Digital Banking</h1>
+        <p class="hero-lead" style="margin-bottom:0;">Eliminating credential phishing and password fatigue with origin-bound public-key cryptography.</p>
+      </div>
+    </section>
+
+    <section class="container article-layout">
+      <article class="article-body">
+        <h2>How FIDO2 Solves Banking Phishing</h2>
+        <p>
+          FIDO2 combines the W3C WebAuthn API with the Client to Authenticator Protocol (CTAP). When a banking customer authenticates, the browser or mobile OS verifies the exact Relying Party ID (domain name) before signing the server's cryptographic challenge. Even if a user clicks a convincing phishing link, the authenticator refuses to sign for the fraudulent domain.
+        </p>
+
+        <h2>Key Design Decisions for Banks</h2>
+        <ul>
+          <li><strong>Device-Bound vs. Synced Passkeys:</strong> For high-value corporate treasury and privileged admin access, enforce device-bound FIDO2 hardware keys with AAGUID attestation policies.</li>
+          <li><strong>Account Recovery Flows:</strong> Never allow FIDO2 bypass via weak SMS recovery. Require multi-channel identity proofing or secondary registered authenticators.</li>
+          <li><strong>Audit &amp; Non-Repudiation:</strong> Store signed WebAuthn assertions and authenticator metadata alongside transaction logs to support dispute resolution.</li>
+        </ul>
+
+        <div class="info-callout">
+          <strong>Enterprise FIDO2 for Indian Banks</strong>
+          Learn how certified FIDO2 hardware keys and passwordless orchestration integrate with core banking systems at <a href="https://secure-digitalbanking.com/resources/fido2-for-banks" target="_blank" rel="noopener">FIDO2 for Banks — TechFlex × OneSpan ↗</a>.
+        </div>
+      </article>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Related Guides</h3>
+          <ul class="sidebar-links">
+            <li><a href="./mfa-architecture.html">Zero-Trust MFA Architecture →</a></li>
+            <li><a href="./sms-otp-risks.html">Migrating Away from SMS OTP →</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-box">
+          <h3>TechFlex × OneSpan Links</h3>
+          <ul class="sidebar-links">
+            <li><a href="https://secure-digitalbanking.com/resources/fido2-for-banks" target="_blank" rel="noopener">FIDO2 for Banks ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/resources" target="_blank" rel="noopener">Banking Security Resources ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener">Request FIDO2 Demo ↗</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FinSec India.</span>
+        <span>Partner reference: <a href="https://secure-digitalbanking.com/" target="_blank" rel="noopener">secure-digitalbanking.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

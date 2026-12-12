@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Banking App Shielding &amp; RASP Defense | FinSec India</title>
+  <meta name="description" content="How Runtime Application Self-Protection (RASP) and mobile app shielding defend Indian banking apps against overlay malware, Frida hooking, and repackaging." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://techflexonespan-cpu.github.io/secure-digital-banking/mobile-app-defense.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">FS</span><span>FinSec India<span class="brand-sub">Banking Security Reference</span></span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./mfa-architecture.html">MFA Architecture</a></li>
+          <li><a href="./mobile-app-defense.html" class="active">Mobile RASP</a></li>
+          <li><a href="./rbi-compliance-checklist.html">RBI Checklist</a></li>
+          <li><a href="./fido2-deployment-guide.html">FIDO2 Guide</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Request Banking Demo</a>
+        <button class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="./index.html">Home</a> <span>/</span> <span>Mobile RASP</span>
+        </div>
+        <h1>Mobile Banking App Shielding &amp; RASP Defense</h1>
+        <p class="hero-lead" style="margin-bottom:0;">Protecting Android and iOS banking binaries when they execute on compromised, rooted, or malware-infected consumer devices.</p>
+      </div>
+    </section>
+
+    <section class="container article-layout">
+      <article class="article-body">
+        <h2>The Untrusted Endpoint Problem in Mobile Banking</h2>
+        <p>
+          Unlike corporate workstations, retail banking apps run on millions of unmanaged consumer smartphones. Fraud syndicates routinely target these endpoints using banking trojans, malicious accessibility-service overlays, APK repackaging, and dynamic instrumentation frameworks like Frida.
+        </p>
+
+        <h2>Essential Capabilities of Banking-Grade App Shielding</h2>
+        <ul>
+          <li><strong>Anti-Tampering &amp; Integrity Checks:</strong> Verifies at launch and runtime that the APK/IPA signature and DEX/Mach-O bytecode have not been modified or repackaged into a spoofed app.</li>
+          <li><strong>Root &amp; Jailbreak Detection:</strong> Identifies Magisk, KernelSU, Cydia/Sileo, and hidden system-level hooks that bypass standard OS sandbox isolation.</li>
+          <li><strong>Anti-Debugging &amp; Anti-Hooking:</strong> Blocks JDWP, LLDB, Frida, and Xposed from inspecting memory, intercepting TLS pinning, or reading cryptographic keys.</li>
+          <li><strong>Overlay &amp; Accessibility Abuse Protection:</strong> Detects rogue screen-sharing apps or accessibility overlays attempting to harvest UPI PINs or click-jack confirmation dialogs.</li>
+          <li><strong>White-Box Cryptography:</strong> Protects embedded secrets and session keys even if an attacker dumps process memory.</li>
+        </ul>
+
+        <div class="info-callout">
+          <strong>Production Mobile App Shielding</strong>
+          To evaluate zero-code-change binary shielding and RASP SDKs for iOS and Android banking apps, visit <a href="https://secure-digitalbanking.com/mobile-security" target="_blank" rel="noopener">TechFlex × OneSpan Mobile Application Security ↗</a>.
+        </div>
+
+        <h2>Integrating RASP with Fraud Telemetry</h2>
+        <p>
+          Modern RASP does not merely crash the app on detection—it emits signed risk signals to the bank's fraud engine. This enables security teams to silently block high-risk transactions, revoke compromised device tokens, and feed real-time indicators into SOC dashboards without disrupting legitimate customers.
+        </p>
+      </article>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Related Guides</h3>
+          <ul class="sidebar-links">
+            <li><a href="./mfa-architecture.html">Zero-Trust MFA Architecture →</a></li>
+            <li><a href="./rbi-compliance-checklist.html">RBI Compliance Checklist →</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-box">
+          <h3>TechFlex × OneSpan Links</h3>
+          <ul class="sidebar-links">
+            <li><a href="https://secure-digitalbanking.com/mobile-security" target="_blank" rel="noopener">Mobile App Shielding &amp; RASP ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/" target="_blank" rel="noopener">Banking Security Platform ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener">Request Security Assessment ↗</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FinSec India.</span>
+        <span>Partner reference: <a href="https://secure-digitalbanking.com/" target="_blank" rel="noopener">secure-digitalbanking.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

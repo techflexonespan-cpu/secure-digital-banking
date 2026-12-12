@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Trust MFA &amp; Transaction Signing Architecture | FinSec India</title>
+  <meta name="description" content="Architectural patterns for adaptive multi-factor authentication, dynamic transaction signing (WYSIWYS), and device-bound cryptography in Indian digital banking." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://techflexonespan-cpu.github.io/secure-digital-banking/mfa-architecture.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Zero-Trust MFA & Transaction Signing Architecture for Indian Banks",
+    "description": "Architectural patterns for adaptive MFA, dynamic transaction signing, and device-bound cryptography.",
+    "inLanguage": "en-IN",
+    "publisher": { "@type": "Organization", "name": "FinSec India" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">FS</span><span>FinSec India<span class="brand-sub">Banking Security Reference</span></span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./mfa-architecture.html" class="active">MFA Architecture</a></li>
+          <li><a href="./mobile-app-defense.html">Mobile RASP</a></li>
+          <li><a href="./rbi-compliance-checklist.html">RBI Checklist</a></li>
+          <li><a href="./fido2-deployment-guide.html">FIDO2 Guide</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Request Banking Demo</a>
+        <button class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="./index.html">Home</a> <span>/</span> <span>MFA Architecture</span>
+        </div>
+        <h1>Zero-Trust MFA &amp; Dynamic Transaction Signing Architecture</h1>
+        <p class="hero-lead" style="margin-bottom:0;">Designing phishing-resistant authentication pipelines that separate session identity from transaction authorization.</p>
+      </div>
+    </section>
+
+    <section class="container article-layout">
+      <article class="article-body">
+        <h2>Why Perimeter-Based Login Is No Longer Sufficient</h2>
+        <p>
+          Modern banking fraud rarely relies on brute-forcing passwords. Instead, attackers use real-time Adversary-in-the-Middle (AitM) reverse proxies, credential-harvesting links, and social engineering to hijack active sessions or trick customers into approving unauthorized fund transfers.
+        </p>
+        <p>
+          To counter this, Indian banks are adopting a <strong>Zero-Trust Authentication Architecture</strong> where every sensitive action—beneficiary addition, NEFT/RTGS/IMPS transfer, or limit modification—is cryptographically bound to the exact transaction payload.
+        </p>
+
+        <h2>Core Architectural Components</h2>
+        <h3>1. Cryptographic Device Binding</h3>
+        <p>
+          Rather than relying on bearer tokens or interceptable telecom SMS messages, the user's mobile device generates an asymmetric key pair inside its hardware-backed keystore (Android StrongBox / iOS Secure Enclave). The public key is registered with the bank's authentication server during onboarding.
+        </p>
+
+        <h3>2. Dynamic Linking (What You See Is What You Sign)</h3>
+        <p>
+          Under both RBI digital payment guidelines and PSD2 Strong Customer Authentication (SCA) standards, an authentication code must be dynamically linked to the <strong>specific amount and payee</strong>. If an attacker alters the destination account number in transit, the cryptographic signature fails verification on the backend.
+        </p>
+
+        <h3>3. Risk-Based Step-Up Orchestration</h3>
+        <p>
+          Low-risk balance inquiries can frictionlessly pass with biometric device trust, while anomalous signals—such as a new geolocation, emulator environment, or unusual transfer velocity—automatically trigger hardware-key or FIDO2 step-up verification.
+        </p>
+
+        <div class="info-callout">
+          <strong>Enterprise Implementation Reference</strong>
+          Looking for production-ready MFA, FIDO2 passkeys, and out-of-band transaction signing tailored for Indian banks? Explore <a href="https://secure-digitalbanking.com/authentication" target="_blank" rel="noopener">TechFlex × OneSpan Banking Authentication Solutions ↗</a>.
+        </div>
+
+        <h2>Recommended Deployment Sequence</h2>
+        <ol>
+          <li><strong>Audit Legacy Flows:</strong> Inventory all retail, corporate, and internal admin entry points still using static passwords or SMS OTP.</li>
+          <li><strong>Enable In-App Push &amp; Biometrics:</strong> Roll out device-bound cryptographic push approvals inside your primary mobile banking app.</li>
+          <li><strong>Introduce FIDO2 for Web &amp; Corporate:</strong> Deploy WebAuthn passkeys and hardware security keys for corporate treasury portals (<a href="./fido2-deployment-guide.html">read FIDO2 guide</a>).</li>
+          <li><strong>Harden the Client Runtime:</strong> Pair MFA with <a href="./mobile-app-defense.html">mobile app shielding (RASP)</a> so attackers cannot tamper with the signing prompt.</li>
+        </ol>
+      </article>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Related Guides</h3>
+          <ul class="sidebar-links">
+            <li><a href="./fido2-deployment-guide.html">Deploying FIDO2 in Banking →</a></li>
+            <li><a href="./sms-otp-risks.html">Why Banks Are Replacing SMS OTP →</a></li>
+            <li><a href="./rbi-compliance-checklist.html">RBI Compliance Checklist →</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-box">
+          <h3>TechFlex × OneSpan Links</h3>
+          <ul class="sidebar-links">
+            <li><a href="https://secure-digitalbanking.com/authentication" target="_blank" rel="noopener">Banking MFA &amp; FIDO2 ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/resources/fido2-for-banks" target="_blank" rel="noopener">FIDO2 for Banks Brief ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener">Talk to an Architect ↗</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FinSec India.</span>
+        <span>Partner reference: <a href="https://secure-digitalbanking.com/" target="_blank" rel="noopener">secure-digitalbanking.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

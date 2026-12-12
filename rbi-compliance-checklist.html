@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBI Digital Payment Security &amp; MFA Compliance Checklist | FinSec India</title>
+  <meta name="description" content="Practical engineering checklist mapping Reserve Bank of India (RBI) Digital Payment Security Controls to MFA, mobile app hardening, and transaction signing." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://techflexonespan-cpu.github.io/secure-digital-banking/rbi-compliance-checklist.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">FS</span><span>FinSec India<span class="brand-sub">Banking Security Reference</span></span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./mfa-architecture.html">MFA Architecture</a></li>
+          <li><a href="./mobile-app-defense.html">Mobile RASP</a></li>
+          <li><a href="./rbi-compliance-checklist.html" class="active">RBI Checklist</a></li>
+          <li><a href="./fido2-deployment-guide.html">FIDO2 Guide</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Request Banking Demo</a>
+        <button class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="./index.html">Home</a> <span>/</span> <span>RBI Checklist</span>
+        </div>
+        <h1>RBI Digital Payment Security &amp; MFA Compliance Checklist</h1>
+        <p class="hero-lead" style="margin-bottom:0;">Translating regulatory expectations for Additional Factor of Authentication (AFA), mobile app security, and fraud governance into verifiable engineering controls.</p>
+      </div>
+    </section>
+
+    <section class="container article-layout">
+      <article class="article-body">
+        <h2>Regulatory Context for Indian Regulated Entities</h2>
+        <p>
+          The Reserve Bank of India (RBI) Master Directions on Digital Payment Security Controls require Scheduled Commercial Banks, Small Finance Banks, Payments Banks, and NBFCs issuing payment instruments to enforce robust authentication, secure mobile applications, and maintain comprehensive auditability.
+        </p>
+
+        <h2>Engineering Control Checklist</h2>
+        <ul>
+          <li><strong>Additional Factor of Authentication (AFA):</strong> Ensure every online payment and sensitive account change enforces at least two independent factors, moving away from single-channel SMS-only dependencies where risk warrants stronger assurance.</li>
+          <li><strong>Dynamic Transaction Binding:</strong> Cryptographically tie the authentication challenge to transaction parameters (amount, payee, timestamp) to prevent MitM payload tampering.</li>
+          <li><strong>Device Binding &amp; SIM-Change Cooling:</strong> Enforce device fingerprinting and cool-off periods when a SIM swap or new device registration is detected.</li>
+          <li><strong>Mobile Application Hardening:</strong> Implement code obfuscation, root/jailbreak detection, SSL/TLS certificate pinning, and anti-screen-capture protections.</li>
+          <li><strong>Session Timeout &amp; Re-Authentication:</strong> Enforce strict idle timeouts and disallow concurrent active sessions across untrusted devices.</li>
+          <li><strong>Immutable Audit Trails:</strong> Log authentication events, risk scores, device telemetry, and step-up outcomes for CERT-In and RBI inspection readiness.</li>
+        </ul>
+
+        <div class="info-callout">
+          <strong>Detailed RBI MFA Guidance</strong>
+          Review the dedicated regulatory breakdown on <a href="https://secure-digitalbanking.com/resources/rbi-mfa-guidelines" target="_blank" rel="noopener">RBI MFA Guidelines &amp; Compliance Solutions at TechFlex ↗</a>.
+        </div>
+      </article>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Related Guides</h3>
+          <ul class="sidebar-links">
+            <li><a href="./sms-otp-risks.html">SMS OTP Risk &amp; Migration →</a></li>
+            <li><a href="./mobile-app-defense.html">Mobile App RASP Controls →</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-box">
+          <h3>TechFlex × OneSpan Links</h3>
+          <ul class="sidebar-links">
+            <li><a href="https://secure-digitalbanking.com/resources/rbi-mfa-guidelines" target="_blank" rel="noopener">RBI MFA Guidelines ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/resources" target="_blank" rel="noopener">All Compliance Resources ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener">Schedule Compliance Demo ↗</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FinSec India.</span>
+        <span>Partner reference: <a href="https://secure-digitalbanking.com/" target="_blank" rel="noopener">secure-digitalbanking.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

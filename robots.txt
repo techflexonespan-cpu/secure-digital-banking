@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techflexonespan-cpu.github.io/secure-digital-banking/sitemap.xml

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Indian Banks Are Migrating Away from SMS OTP | FinSec India</title>
+  <meta name="description" content="Analyzing SIM-swap fraud, SS7 interception, and phishing vulnerabilities in SMS OTP, plus practical alternatives like FIDO2 and in-app cryptographic push." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://techflexonespan-cpu.github.io/secure-digital-banking/sms-otp-risks.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">FS</span><span>FinSec India<span class="brand-sub">Banking Security Reference</span></span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./mfa-architecture.html">MFA Architecture</a></li>
+          <li><a href="./mobile-app-defense.html">Mobile RASP</a></li>
+          <li><a href="./rbi-compliance-checklist.html">RBI Checklist</a></li>
+          <li><a href="./fido2-deployment-guide.html">FIDO2 Guide</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://secure-digitalbanking.com/contact" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Request Banking Demo</a>
+        <button class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="./index.html">Home</a> <span>/</span> <span>SMS OTP Risk Brief</span>
+        </div>
+        <h1>Why Indian Banks Are Migrating Away from SMS OTP</h1>
+        <p class="hero-lead" style="margin-bottom:0;">Addressing telecom interception, delivery latency, and social-engineering risks with cryptographic alternatives.</p>
+      </div>
+    </section>
+
+    <section class="container article-layout">
+      <article class="article-body">
+        <h2>Structural Weaknesses of SMS-Based OTPs</h2>
+        <p>
+          For over a decade, SMS OTP served as the default second factor for Indian retail banking. However, SMS was never designed as a confidential security channel:
+        </p>
+        <ul>
+          <li><strong>SIM-Swapping &amp; Social Engineering:</strong> Attackers port a victim's mobile number to a rogue SIM, instantly hijacking every SMS-based recovery and transaction code.</li>
+          <li><strong>SMS Stealer Malware:</strong> Malicious Android APKs masquerading as utility or KYC apps silently forward incoming OTP messages to attacker-controlled servers.</li>
+          <li><strong>Phishing &amp; AitM Proxies:</strong> Users tricked into entering their OTP on a lookalike banking domain hand over valid session credentials in real time.</li>
+          <li><strong>Telecom Delivery Delays:</strong> Congested carrier routes cause OTP timeouts, driving up cart abandonment and support call volume.</li>
+        </ul>
+
+        <h2>Superior Cryptographic Alternatives</h2>
+        <p>
+          Replacing SMS OTP does not require sacrificing customer convenience. Banks can adopt a tiered approach:
+        </p>
+        <ul>
+          <li><strong>In-App Biometric Push (Out-of-Band):</strong> Sends an encrypted approval prompt directly to the bank's shielded mobile app, displaying the exact payee and amount.</li>
+          <li><strong>FIDO2 / WebAuthn Passkeys:</strong> Eliminates manual 6-digit code entry altogether using device biometrics bound to the bank's domain.</li>
+          <li><strong>Offline Soft Tokens / Hardware OTP:</strong> Generates time-based or challenge-response cryptograms even in zero-connectivity zones.</li>
+        </ul>
+
+        <div class="info-callout">
+          <strong>Explore SMS OTP Replacement Strategies</strong>
+          Read the full comparison of modern authentication channels in <a href="https://secure-digitalbanking.com/resources/sms-otp-alternatives" target="_blank" rel="noopener">SMS OTP Alternatives for Banking at TechFlex ↗</a>.
+        </div>
+      </article>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Related Guides</h3>
+          <ul class="sidebar-links">
+            <li><a href="./fido2-deployment-guide.html">FIDO2 Deployment Guide →</a></li>
+            <li><a href="./mfa-architecture.html">MFA Architecture →</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-box">
+          <h3>TechFlex × OneSpan Links</h3>
+          <ul class="sidebar-links">
+            <li><a href="https://secure-digitalbanking.com/resources/sms-otp-alternatives" target="_blank" rel="noopener">SMS OTP Alternatives ↗</a></li>
+            <li><a href="https://secure-digitalbanking.com/authentication" target="_blank" rel="noopener">Banking Authentication Suite ↗</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 FinSec India.</span>
+        <span>Partner reference: <a href="https://secure-digitalbanking.com/" target="_blank" rel="noopener">secure-digitalbanking.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
